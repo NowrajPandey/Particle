@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --mute: #6b6b6b;
+  --faint: #a8a8a8;
+  --line: #e2e2e2;
+  --soft: #f4f4f4;
+}
+.dark {
+  --bg: #000000;
+  --fg: #ffffff;
+  --mute: #9a9a9a;
+  --faint: #5c5c5c;
+  --line: #262626;
+  --soft: #111111;
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --font-display: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  min-height: 100vh;
+  background: var(--bg);
+}
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--fg);
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.btn-solid {
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn-solid:hover:not(:disabled) {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.chip {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: transparent;
+}
+.chip:hover {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+.chip[data-on="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.blank-line {
+  display: inline-block;
+  min-width: 5.5ch;
+  border-bottom: 3px solid var(--fg);
+  transform: translateY(-0.08em);
+  margin: 0 0.15em;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  padding: 1rem 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  background: var(--bg);
+  color: var(--fg);
+  transition: all 0.12s;
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+.opt[data-state="right"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.opt[data-state="wrong"] {
+  border-style: dashed;
+  border-color: var(--fg);
+  text-decoration: line-through;
+}
+.opt[data-state="dim"] {
+  opacity: 0.35;
+}
+
+input.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--fg);
+  padding: 0.6rem 0;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--fg);
+  outline: none;
+  border-radius: 0;
+}
+input.field::placeholder {
+  color: var(--faint);
+}
+input.search {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+  font-size: 15px;
+  color: var(--fg);
+  outline: none;
+  border-radius: 0;
+}
+input.search:focus {
+  border-color: var(--fg);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.4s ease both;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.shake {
+  animation: shake 0.25s ease;
+}
+
+.hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--fg) 0 1px,
+    transparent 1px 4px
+  );
+}
